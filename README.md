@@ -1,3 +1,4 @@
+| [`worldgraph-pan2`](./worldgraph-pan2) | **Simulated rollouts** — asks the open PAN 2 video world model "what might happen next", from a plan or from Cognitum Spaces records; output is hash-verified and always labelled a prediction, never a capture ([ADR 208](./docs/adr/208-pan2-simulated-rollout-provider.md)) |
 # worldgraph
 
 **A privacy-aware environmental digital twin — and an AI agent that helps you build one.**
@@ -44,7 +45,7 @@ node bin/cli.js rulab verify
 
 The harness writes gate logs, source identity and SHA256 evidence under `.artifacts/rulab/`. Every required gate must pass. `--without-browser` records a skipped browser gate and cannot produce an overall pass. CI uses Chromium with ANGLE/SwiftShader for actual WebGL2 execution; those measurements are **software rendering evidence**, not physical GPU performance claims. GitHub Pages publishes only after validation on `main`.
 
-The new read only MCP tools are available from a source checkout with `node bin/cli.js mcp start`. They create mission and validation plans and check evidence structure; they do not run arbitrary shell commands or independently verify caller supplied claims. Published npm version 0.1.3 predates these additions.
+The read only MCP tools ship in the npm package from version 0.1.4 (`npx worldgraphs mcp start`), and run from a source checkout with `node bin/cli.js mcp start`. They create mission and validation plans and check evidence structure; they do not run arbitrary shell commands or independently verify caller supplied claims.
 
 The existing authenticated live stream remains available through [the Docker browser demo](demo/web/README.md) and [self hosting instructions](deploy/README.md).
 
@@ -56,8 +57,25 @@ The existing authenticated live stream remains available through [the Docker bro
 
 A focused coding harness (architect / implementer / reviewer / test-writer) that drops into your AI host and helps you design, build, review, and test digital-twin code.
 
+![worldgraphs agent pipeline: architect, implementer, reviewer and test-writer working over the worldgraph graph](https://raw.githubusercontent.com/ruvnet/worldgraph/main/docs/assets/worldgraphs-pipeline.svg)
+
+**Quickstart** (Node 20 or newer):
+
 ```bash
-npx worldgraphs init       # wire the agents into your AI host (Claude Code, Codex, Copilot, …)
+npx worldgraphs doctor
+# PASS kernel loads
+# PASS kernel reports a version
+# PASS kernel backend is native|wasm|js
+# PASS host adapter has a name
+#
+# worldgraph: all checks passed (kernel 0.1.0, wasm backend, host claude-code)
+
+npx worldgraphs --version   # 0.1.4
+npx worldgraphs --help      # init, doctor, mcp start, rulab verify
+```
+
+```bash
+npx worldgraphs init       # boot the metaharness kernel and host adapter, report status
 npx worldgraphs doctor     # health check
 
 # or install globally:
@@ -118,6 +136,36 @@ sensor fusion  →  worldgraph (digital twin)  →  semantic / agent layer
 
 Part of the [RuView / wifi-densepose](https://github.com/ruvnet/wifi-densepose) ecosystem (ADR-139).
 
+## PAN2 physical hypotheses
+
+The Rust worldmodel now includes a bounded PAN2 physical-response adapter: project
+selected observed tracks, validate extracted metric trajectories, build a separate
+hypothesis graph, and compare predictions with later sensor observations. It
+checks bounds, speed and segment collisions against supplied occupied boxes.
+Observed tracks remain unchanged. A separately installed PAN2 worker and calibrated
+metric extractor are required for live use; no numeric physics solver or model
+weights are bundled.
+
+See [ADR 207](docs/adr/207-pan2-physical-hypotheses.md) and the
+[prepare/replay/live example](wifi-densepose-worldmodel/examples/pan2_physical.rs).
+Run the synthetic integration and CLI checks with:
+
+```bash
+cargo test -p wifi-densepose-worldmodel --locked
+cargo build -p wifi-densepose-worldmodel --example pan2_physical --locked
+python3 scripts/pan2-e2e.py
+```
+
+Fixture E2E validates the adapter and graph invariants. It does not establish PAN2
+inference, metric extraction accuracy, physical correctness or forecasting gains.
+
+For separately operated NVIDIA GPU experiments, see the optional
+[Vast GPU and WSP kit](tools/pan2-vast/README.md). It compares original and
+edited BF16 checkpoints against INT8 or packed INT4 storage, records provenance
+and memory measurements, and supports exact WSP rollback. CPU validation does not
+establish GPU compatibility or physical accuracy. The runner does not supply the
+calibrated metric extractor required by the Rust adapter.
+
 ## Build
 
 ```bash
@@ -153,3 +201,4 @@ boundaries.
 ## License
 
 Dual-licensed **MIT OR Apache-2.0** — see [`LICENSE-MIT`](./LICENSE-MIT) and [`LICENSE-APACHE`](./LICENSE-APACHE).
+
