@@ -1,4 +1,4 @@
-// Host-config matrix for GitHub issue #3 (ADR-207): every shipped host config
+// Host-config matrix for GitHub issue #3 (ADR-210): every shipped host config
 // must resolve the owned npm package and start a working MCP server.
 import { describe, it, expect } from 'vitest';
 import { execFileSync, spawn } from 'node:child_process';
@@ -159,7 +159,7 @@ describe('repo-wide guard', () => {
     const patterns = [new RegExp(`${bare}@`), new RegExp(`npm:${bare}"`), new RegExp('\\bmcp ' + 'index\\b')];
     const offenders: string[] = [];
     for (const rel of files) {
-      if (/^docs\/adr\/ADR-207-.*\.md$/.test(rel)) continue;
+      if (/^docs\/adr\/210-npm-identity-and-mcp-registrations\.md$/.test(rel)) continue;
       if (rel === '__tests__/host-mcp-matrix.test.ts') continue;
       let st;
       try { st = statSync(join(ROOT, rel)); } catch { continue; }

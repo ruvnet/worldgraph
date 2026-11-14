@@ -1,4 +1,4 @@
-# ADR-207 — npm identity and MCP registrations for host configs
+# ADR-210 — npm identity and MCP registrations for host configs
 
 - **Status:** Accepted
 - **Date:** 2026-11-13
