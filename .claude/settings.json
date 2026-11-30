@@ -1,9 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx worldgraph*)",
+      "Bash(npx worldgraphs*)",
       "mcp__worldgraph__*",
-      "mcp__code_index__*",
       "Bash(npm test*)",
       "Bash(npm run*)",
       "Bash(git diff*)",
@@ -22,18 +21,9 @@
       "command": "npx",
       "args": [
         "-y",
-        "worldgraph@latest",
+        "worldgraphs@latest",
         "mcp",
         "start"
-      ]
-    },
-    "code_index": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "worldgraph@latest",
-        "mcp",
-        "index"
       ]
     }
   }

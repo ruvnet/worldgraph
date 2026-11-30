@@ -6,7 +6,7 @@
       "command": [
         "npx",
         "-y",
-        "worldgraph@latest",
+        "worldgraphs@latest",
         "mcp",
         "start"
       ],

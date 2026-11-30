@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "worldgraph@latest",
+        "worldgraphs@latest",
         "mcp",
         "start"
       ]
@@ -15,7 +15,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "worldgraph@latest",
+        "worldgraphs@latest",
         "mcp",
         "start"
       ]

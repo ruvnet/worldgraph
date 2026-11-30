@@ -3,7 +3,7 @@
   "trusted_extensions": [
     {
       "name": "worldgraph",
-      "source": "npm:worldgraph",
+      "source": "npm:worldgraphs",
       "allow": [
         "mcp__worldgraph__*"
       ],

@@ -59,7 +59,10 @@ export async function run(argv) {
     case 'doctor':
       return doctor();
     case 'mcp':
-      if (argv.length !== 2 || argv[1] !== 'start') return 2;
+      if (argv.length !== 2 || argv[1] !== 'start') {
+        console.error('Unknown mcp subcommand; only "mcp start" is supported.');
+        return 2;
+      }
       await startMcp();
       return 0;
     case 'rulab':
